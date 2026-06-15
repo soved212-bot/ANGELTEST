@@ -1,0 +1,40 @@
+name: Windows Cloud PC - Anydesk Lite
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Start Windows VM
+    runs-on: windows-2022
+    timeout-minutes: 360
+
+    steps:
+      - name: Download & Run
+        run: |
+          # Descargar script
+          Invoke-WebRequest `
+            -Uri "https://raw.githubusercontent.com/whitedev0210/Windows-11-VM/main/start.bat" `
+            -OutFile "start.bat"
+
+          # Optimizar Windows
+          Set-ItemProperty `
+            -Path "HKCU:\Control Panel\Desktop" `
+            -Name MenuShowDelay `
+            -Value 0
+
+          # Desactivar animaciones
+          Set-ItemProperty `
+            -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects" `
+            -Name VisualFXSetting `
+            -Value 2
+
+          # Ejecutar
+          cmd /c start.bat
+
+      - name: Keep Alive
+        run: |
+          while ($true) {
+            Write-Host "Running..."
+            Start-Sleep -Seconds 240
+          }
